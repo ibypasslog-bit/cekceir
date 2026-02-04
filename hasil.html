@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Cek IMEI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Hasil Cek IMEI</h2>
+  <div id="result">⏳ Mengecek...</div>
+  <a href="index.html">← Cek IMEI lain</a>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const imei = params.get("imei");
+
+fetch("https://API-BACKEND-KAMU/api/cek-imei", {
+  method: "POST",
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({ imei })
+})
+.then(res => res.json())
+.then(data => {
+  document.getElementById("result").innerHTML = `
+    <b>Status:</b> ${data.status}<br>
+    <b>Keterangan:</b> ${data.message}
+  `;
+})
+.catch(()=>{
+  document.getElementById("result").innerHTML = "❌ Server error";
+});
+</script>
+
+</body>
+</html>

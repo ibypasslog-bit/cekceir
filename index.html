@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek IMEI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>CEIR CHECK</h1>
+</header>
+
+<section class="hero">
+  <h2>Cek Status IMEI</h2>
+  <p>Pastikan perangkat Anda terdaftar secara legal</p>
+
+  <div class="card">
+    <input id="imei" maxlength="15" placeholder="Masukkan IMEI">
+    <button onclick="goCheck()">Cek IMEI</button>
+  </div>
+</section>
+
+<script>
+function goCheck(){
+  const imei = document.getElementById("imei").value;
+  if(imei.length !== 15){
+    alert("IMEI harus 15 digit");
+    return;
+  }
+  window.location.href = `hasil.html?imei=${imei}`;
+}
+</script>
+
+</body>
+</html>

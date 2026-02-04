@@ -1,0 +1,7 @@
+ceir-check/
+│
+├─ index.html      (halaman cek IMEI)
+├─ hasil.html      (halaman hasil)
+├─ style.css       (CSS)
+├─ script.js       (JS frontend)
+└─ README.md       (opsional)
